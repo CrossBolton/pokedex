@@ -27,7 +27,7 @@ function cardTemplate(pokemon) {
 }
 
 async function getPokemon(name) {
-  const response = await fetch(`${API}/pokemon/${encodeURIComponent(name.toLowerCase())}`);
+  const response = await fetch(`${API}/pokemon/${encodeURIComponent(String(name).toLowerCase())}`);
   if (!response.ok) throw new Error('Pokémon não encontrado');
   return response.json();
 }
