@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c93636" />
+    <title>Pokédex Retrô</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="pokedex-shell">
+      <header class="top-panel">
+        <div class="lens" aria-hidden="true"><span></span></div>
+        <div class="signal-lights" aria-label="Indicadores"><i></i><i></i><i></i></div>
+        <div class="brand">POKÉDEX <span>OS v1.0</span></div>
+      </header>
+
+      <section class="screen-panel" aria-labelledby="screen-title">
+        <div class="screen-bezel">
+          <p class="screen-label">DATABASE / KANTO+</p>
+          <h1 id="screen-title">ENCONTRE SEU POKÉMON</h1>
+          <form id="search-form" class="search-box">
+            <label class="sr-only" for="search">Nome ou número do Pokémon</label>
+            <input id="search" type="search" placeholder="EX.: PIKACHU OU 025" autocomplete="off" />
+            <button type="submit">BUSCAR</button>
+          </form>
+          <p id="status" class="status" role="status">CARREGANDO REGISTROS...</p>
+        </div>
+      </section>
+
+      <section id="pokemon-grid" class="pokemon-grid" aria-live="polite"></section>
+
+      <nav class="pager" aria-label="Navegação de páginas">
+        <button id="prev" type="button">◀ ANTERIOR</button>
+        <span id="page-number">PÁGINA 1</span>
+        <button id="next" type="button">PRÓXIMA ▶</button>
+      </nav>
+    </main>
+
+    <dialog id="pokemon-modal" class="pokemon-modal">
+      <button id="close-modal" class="close-modal" aria-label="Fechar detalhes">×</button>
+      <div id="modal-content"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
