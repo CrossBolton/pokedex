@@ -18,6 +18,13 @@
         <div class="brand">POKÉDEX <span>OS v1.0</span></div>
       </header>
 
+      <nav class="mode-tabs" aria-label="Modos da Pokédex">
+        <button class="mode-tab active" type="button" data-view="dex">◉ POKÉDEX</button>
+        <button class="mode-tab" type="button" data-view="battle">⚔ BATALHA</button>
+      </nav>
+
+      <div id="dex-view">
+
       <section class="screen-panel" aria-labelledby="screen-title">
         <div class="screen-bezel">
           <p class="screen-label">DATABASE / KANTO+</p>
@@ -38,6 +45,30 @@
         <span id="page-number">PÁGINA 1</span>
         <button id="next" type="button">PRÓXIMA ▶</button>
       </nav>
+      </div>
+
+      <section id="battle-view" class="battle-view" hidden aria-labelledby="battle-title">
+        <div class="battle-intro">
+          <p class="screen-label">LINK CABLE / ARENA</p>
+          <h1 id="battle-title">BATALHA POKÉMON</h1>
+          <form id="battle-form" class="battle-picker">
+            <label for="battle-search">SEU POKÉMON</label>
+            <input id="battle-search" type="search" placeholder="EX.: CHARIZARD OU 006" autocomplete="off" />
+            <button type="submit">INICIAR BATALHA</button>
+          </form>
+          <p id="battle-status" class="status">ESCOLHA UM POKÉMON PARA COMEÇAR.</p>
+        </div>
+
+        <div id="battle-arena" class="battle-arena" hidden>
+          <div id="opponent-panel" class="fighter opponent"></div>
+          <div class="versus">VS</div>
+          <div id="player-panel" class="fighter player"></div>
+          <div class="battle-console">
+            <p id="battle-log" role="status">A BATALHA VAI COMEÇAR!</p>
+            <div id="move-list" class="move-list" aria-label="Escolha um golpe"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <dialog id="pokemon-modal" class="pokemon-modal">
